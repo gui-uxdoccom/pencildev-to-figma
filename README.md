@@ -34,7 +34,9 @@ After every import you get a list of anything that could not be reproduced exact
 5. Point it to the `manifest.json` in this repo
 6. Open the plugin, drop your `.pen` file (or its folder, to include local images), pick your screens, map any missing fonts, and hit Import
 
-More detail in [SETUP.md](SETUP.md).
+Prefer not to build? Each [release](https://github.com/gui-uxdoccom/pencildev-to-figma/releases) has a zip with `manifest.json` and the built `dist/` — unzip it and import the manifest.
+
+More detail in [SETUP.md](SETUP.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works (the nerdy bit)
 
