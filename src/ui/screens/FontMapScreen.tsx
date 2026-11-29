@@ -1,9 +1,9 @@
 import React, { useState, useCallback, useMemo } from 'react'
-import { FontScanEntry, FontMappingMap, RequiredFont } from '../../../shared/types'
+import { FontMappings, FontScanEntry, fontKey } from '../../../shared/messages'
 
 interface Props {
   entries: FontScanEntry[]
-  onContinue: (mappings: FontMappingMap) => void
+  onContinue: (mappings: FontMappings) => void
   onBack: () => void
 }
 
@@ -18,10 +18,10 @@ export function FontMapScreen({ entries, onContinue, onBack }: Props) {
   )
 
   // State: mapping for each missing font. Key = "family::style", value = chosen RequiredFont
-  const [mappings, setMappings] = useState<FontMappingMap>(() => {
-    const initial: FontMappingMap = {}
+  const [mappings, setMappings] = useState<FontMappings>(() => {
+    const initial: FontMappings = {}
     for (const entry of missingEntries) {
-      const key = `${entry.required.family}::${entry.required.style}`
+      const key = fontKey(entry.required.family, entry.required.style)
       // Default to first suggestion
       if (entry.suggestions.length > 0) {
         initial[key] = entry.suggestions[0]
@@ -86,7 +86,7 @@ export function FontMapScreen({ entries, onContinue, onBack }: Props) {
 
       <div className="fontmap-list">
         {missingEntries.map(entry => {
-          const key = `${entry.required.family}::${entry.required.style}`
+          const key = fontKey(entry.required.family, entry.required.style)
           const current = mappings[key]
           const currentValue = current ? `${current.family}::${current.style}` : ''
 
@@ -124,7 +124,7 @@ export function FontMapScreen({ entries, onContinue, onBack }: Props) {
           <summary>{availableEntries.length} available font{availableEntries.length !== 1 ? 's' : ''}</summary>
           <div className="fontmap-available__list">
             {availableEntries.map(entry => (
-              <div key={`${entry.required.family}::${entry.required.style}`} className="fontmap-available__item">
+              <div key={fontKey(entry.required.family, entry.required.style)} className="fontmap-available__item">
                 <span className="fontmap-available__check">✓</span>
                 <span>{entry.required.family}</span>
                 <span className="fontmap-available__style">{entry.required.style}</span>

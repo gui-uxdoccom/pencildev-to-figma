@@ -95,17 +95,26 @@ function fetchAsDataUri(url, redirectsLeft = 3) {
 
 // ── Tree walking ──────────────────────────────────────────────────────────────
 
+/** Every image fill on a node: `fill` and `stroke` each hold one fill or a list of them. */
+function imageFills(node) {
+  return [node.fill, node.stroke]
+    .flatMap(value => (Array.isArray(value) ? value : [value]))
+    .filter(fill => fill && typeof fill === 'object' && fill.type === 'image' && fill.url)
+}
+
 /**
- * Collects all unique remote image URLs from a node tree.
+ * Collects all unique remote image URLs from a node tree. Descendant
+ * overrides on component instances can carry fills too.
  */
 function collectImageUrls(nodes, urls = new Set()) {
   if (!Array.isArray(nodes)) return urls
   for (const node of nodes) {
-    const fill = node.fill
-    if (fill && typeof fill === 'object' && fill.type === 'image' && fill.url && !fill.url.startsWith('data:')) {
-      urls.add(fill.url)
+    if (!node || typeof node !== 'object') continue
+    for (const fill of imageFills(node)) {
+      if (!fill.url.startsWith('data:')) urls.add(fill.url)
     }
-    if (Array.isArray(node.children)) collectImageUrls(node.children, urls)
+    collectImageUrls(node.children, urls)
+    if (node.descendants) collectImageUrls(Object.values(node.descendants), urls)
   }
   return urls
 }
@@ -117,12 +126,13 @@ function collectImageUrls(nodes, urls = new Set()) {
 function substituteUrls(nodes, map) {
   if (!Array.isArray(nodes)) return
   for (const node of nodes) {
-    const fill = node.fill
-    if (fill && typeof fill === 'object' && fill.type === 'image' && fill.url) {
+    if (!node || typeof node !== 'object') continue
+    for (const fill of imageFills(node)) {
       const dataUri = map.get(fill.url)
       if (dataUri) fill.url = dataUri
     }
-    if (Array.isArray(node.children)) substituteUrls(node.children, map)
+    substituteUrls(node.children, map)
+    if (node.descendants) substituteUrls(Object.values(node.descendants), map)
   }
 }
 

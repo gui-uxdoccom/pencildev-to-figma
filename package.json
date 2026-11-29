@@ -1,10 +1,12 @@
 {
   "name": "pencil-to-figma",
-  "version": "1.0.0",
-  "description": "Import Pencil.dev designs into Figma with full image and font fidelity",
+  "version": "2.0.0",
+  "description": "Import pen.dev (Pencil.dev) .pen designs into Figma with auto layout, components, images and fonts",
   "scripts": {
     "build": "webpack --mode production",
-    "dev": "webpack --mode development --watch"
+    "dev": "webpack --mode development --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.plugin.json && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -12,6 +14,7 @@
   },
   "devDependencies": {
     "@figma/plugin-typings": "^1.92.0",
+    "@types/node": "^22.20.7",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "css-loader": "^6.8.1",
@@ -19,6 +22,7 @@
     "html-webpack-plugin": "^5.5.3",
     "style-loader": "^3.3.3",
     "ts-loader": "^9.4.4",
+    "tsx": "^4.23.15",
     "typescript": "^5.1.6",
     "webpack": "^5.88.2",
     "webpack-cli": "^5.1.4"

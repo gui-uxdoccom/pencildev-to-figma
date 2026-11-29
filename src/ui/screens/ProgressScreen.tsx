@@ -1,22 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ProgressMessage } from '../../../shared/types'
+import { ProgressMessage } from '../../../shared/messages'
 
 interface Props {
   progress: ProgressMessage | null
 }
 
 const PHASE_LABELS: Record<string, string> = {
-  images: 'Fetching images',
+  assets: 'Fetching images and icons',
   components: 'Creating components',
   screens: 'Importing design',
-  layout: 'Arranging layout',
 }
 
 const PHASE_ICONS: Record<string, string> = {
-  images: '🖼️',
+  assets: '🖼️',
   components: '🧩',
   screens: '🎨',
-  layout: '📐',
 }
 
 function formatTime(ms: number): string {

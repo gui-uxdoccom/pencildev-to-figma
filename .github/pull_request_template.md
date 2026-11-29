@@ -14,7 +14,7 @@
 
 ## Checklist
 
-- [ ] `npm run build` compiles without errors
+- [ ] `npm run typecheck`, `npm test` and `npm run build` pass
 - [ ] Tested with a real `.pen` file in Figma
 - [ ] No new `any` types without justification
 - [ ] Plugin-side code stays in `src/plugin/`, UI code in `src/ui/`

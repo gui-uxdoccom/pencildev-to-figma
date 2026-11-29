@@ -8,6 +8,6 @@
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": ["*"],
-    "reasoning": "Fetches images referenced inside .pen design files. Image URLs may point to any domain (pencil.dev CDN, user-hosted assets, or external URLs embedded in designs)."
+    "reasoning": "Fetches the images referenced inside .pen design files, which may be hosted on any domain, and icon SVGs (Lucide, Feather, Phosphor, Material Symbols) from cdn.jsdelivr.net."
   }
 }
