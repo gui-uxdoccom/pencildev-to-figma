@@ -24,13 +24,15 @@ First off, thanks for being interested! This project was born from vibe coding a
 2. `npm install` and `npm run dev` to start the watch build
 3. Load the plugin in Figma via **Plugins > Development > Import plugin from manifest...**
 4. Make your changes and test with a real `.pen` file
-5. Run `npm run build` to verify the production build compiles cleanly
+5. Run `npm run typecheck`, `npm test` and `npm run build`
 6. Open a PR with a clear description of what changed and why
 
 ## Project structure rules
 
-- **Plugin sandbox code** goes in `src/plugin/`, compiled with `tsconfig.plugin.json`
+- **Format logic** goes in `src/core/`: pure TypeScript with no DOM and no Figma API, used by both sides and covered by `tests/core.test.ts`. Anything that interprets the `.pen` format (new properties, variables, component rules) belongs here
+- **Plugin sandbox code** goes in `src/plugin/`, compiled with `tsconfig.plugin.json`. `tests/importer.test.ts` runs it against a small fake of the Figma API (`tests/fakeFigma.ts`)
 - **UI code** goes in `src/ui/`, compiled with `tsconfig.json`
+- Files from older app versions are upgraded in `src/core/normalize.ts`; the rest of the code only handles the current schema
 - Never import DOM types (`Image`, `document`, `window`) into plugin-side code
 - Never import Figma API types into UI-side code
 - Keep the two worlds separate — they communicate only via `postMessage`

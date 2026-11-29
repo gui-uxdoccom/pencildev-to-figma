@@ -52,12 +52,11 @@ The plugin UI will open as a panel.
 
 ## Using the plugin
 
-1. **Pick a file** — click the upload area and select a `.pen` file exported from Pencil.dev
-2. **Watch progress** — the plugin fetches images and builds the Figma node tree; a progress indicator shows the current step
-3. **Review the result** — once complete, a summary shows:
-   - How many nodes were created
-   - Any fonts that were substituted (missing fonts are replaced with **Inter** and listed here)
-4. **Find your design** — Figma will switch to the newly created page named after your `.pen` file. Reusable components are placed on a separate `⚙ Pencil Components` page.
+1. **Load a file** — drop a `.pen` file onto the plugin, or drop the folder it lives in so that local images (`./images/…`) are included
+2. **Pick what to import** — every top-level object on the canvas is listed, grouped by page; all are selected by default
+3. **Check fonts** — fonts missing from Figma are listed with suggested replacements
+4. **Review the result** — the summary lists replaced fonts and anything that could not be imported exactly (missing images, unsupported fills, and so on)
+5. **Find your design** — Figma switches to a page named after your `.pen` file (one per page for multi-page documents). Components are placed on a separate `⚙ Pencil Components` page, and the design uses instances of them.
 
 ---
 
@@ -66,10 +65,11 @@ The plugin UI will open as a panel.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Plugin doesn't appear in the menu | Manifest not loaded or build not run | Re-run `npm run build`, re-import manifest |
-| "Could not load image" warning | Image URL is behind auth or no longer exists | Check the URL in the original Pencil file; the asset may have been deleted |
-| Text renders as Inter everywhere | Fonts used in the `.pen` file are not installed in Figma | Install the fonts via the Figma font installer or Adobe Fonts |
+| "Image … could not be loaded" | A local image was not dropped with the file, or a remote URL is gone or blocks cross-origin requests | Drop the whole folder instead of only the `.pen` file, or embed remote images first with `node scripts/embed-images.js design.pen` |
+| "The icon … could not be downloaded" | No network access, or the icon name does not exist in the current release of that icon library | Check the icon name; an empty frame of the right size is left in its place |
+| Text renders in Inter | The font is not available in Figma | Install the font, or pick a replacement on the font step |
+| An instance arrived as plain frames | Its overrides replace layers, or it sits under a different theme than its component — Figma instances cannot express either | Expected; the layers match the design, they are just not linked |
 | Plugin UI is blank | Build output is missing or stale | Delete `dist/` and run `npm run build` again |
-| Import hangs on progress screen | Large file with many remote images | Wait — image fetching happens sequentially per URL; large files can take 30–60 s |
 
 ---
 

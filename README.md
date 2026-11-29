@@ -2,20 +2,28 @@
 
 > Because sometimes you just want your Pencil designs in Figma... and you don't want to rebuild them from scratch.
 
-This is a **Figma plugin** that imports [Pencil.dev](https://pencil.dev) `.pen` design files into Figma — screens, components, images, fonts, auto-layout, and all. Drop your `.pen` file in, pick the screens you want, and watch the magic happen.
+This is a **Figma plugin** that imports `.pen` design files from [pen.dev](https://pen.dev) (formerly Pencil.dev) into Figma — screens, components, images, fonts, auto-layout, and all. Drop your `.pen` file in, pick the screens you want, and watch the magic happen.
+
+Website: https://gui-uxdoccom.github.io/pencildev-to-figma/
 
 ---
 
 ## What it does
 
-- **Reads `.pen` files** directly in the Figma plugin UI (no server needed, it's all client-side)
-- **Imports screens** as Figma frames with proper sizing and positioning
-- **Handles images** — fetches remote images, loads local ones from your folder, and converts SVG/WebP to PNG on the fly (because Figma only speaks PNG/JPEG/GIF)
-- **Maps fonts** — scans your design for required fonts, checks what's available in Figma, and lets you remap missing ones before import
-- **Preserves structure** — frames, rectangles, ellipses, lines, polygons, vectors, text nodes, groups, and auto-layout all come through
-- **Reusable components** — nodes marked as `reusable` in Pencil become Figma Components on a dedicated page; references become Instances
-- **Gradients, effects, strokes** — linear/radial gradients, drop shadows, blurs, and strokes are all mapped over
-- **Rich text** — font weights, styles, letter spacing, line height, and per-segment formatting
+Built against the official [.pen format](https://docs.pen.dev/for-developers/the-pen-format), version **2.26**. Files saved by older versions of the app (back to 2.9) are upgraded on the fly.
+
+- **Reads `.pen` files** directly in the plugin UI — nothing is uploaded anywhere
+- **Pages and screens** — every top-level object is listed by page; pick what you want, and it lands in Figma at its canvas position
+- **Auto layout** — direction, gap, padding, justify/align, `fill_container`, `fit_content`, absolutely positioned children
+- **Components** — `reusable` objects become Figma components on a dedicated page; `ref`s become linked instances with their property and `descendants` overrides applied, including nested instances (`"ok-button/label"`); `variants` become component sets
+- **Variables and themes** — `$variable` references are resolved for the theme in effect on each subtree
+- **Graphics** — solid/gradient/image fills with blend modes, image crops and fit modes, per-side strokes, dashes, caps and joins, shadows and blurs, rotation and flips
+- **Vectors** — SVG path geometry (arcs, relative and shorthand commands) is converted to editable Figma vectors
+- **Icons** — Lucide, Feather, Phosphor and Material Symbols icons are fetched as SVG and tinted
+- **Fonts** — fonts missing from Figma are flagged before the import so you can choose replacements
+- **Images** — remote images are fetched, local ones are read from the folder you drop, and SVG/WebP are converted to PNG (Figma only speaks PNG/JPEG/GIF)
+
+After every import you get a list of anything that could not be reproduced exactly.
 
 ## How to use it
 
@@ -24,7 +32,9 @@ This is a **Figma plugin** that imports [Pencil.dev](https://pencil.dev) `.pen` 
 3. `npm run build`
 4. In Figma, go to **Plugins > Development > Import plugin from manifest...**
 5. Point it to the `manifest.json` in this repo
-6. Open the plugin, drop your `.pen` file (and optionally its image folder), pick your screens, map any missing fonts, and hit Import
+6. Open the plugin, drop your `.pen` file (or its folder, to include local images), pick your screens, map any missing fonts, and hit Import
+
+More detail in [SETUP.md](SETUP.md).
 
 ## How it works (the nerdy bit)
 
@@ -32,20 +42,23 @@ This is a **Figma plugin** that imports [Pencil.dev](https://pencil.dev) `.pen` 
 .pen file (JSON)
      |
      v
- [UI Iframe]               [Plugin Sandbox]
-  - Parse JSON               - Create Figma nodes
-  - Fetch images              - Map node types
-  - Convert formats           - Apply fills/strokes/effects
-  - Font scanning             - Build components
-     |                             |
-     +------- postMessage ---------+
+ [UI iframe]                         [Plugin sandbox]
+  - Parse the file                    - Create Figma nodes
+  - Fetch images and icons            - Build components first, then screens
+  - Convert image formats             - Apply instance overrides
+     |                                      |
+     +------------- postMessage ------------+
+                         |
+                   [src/core]  shared by both, no DOM, no Figma API
+                    normalize  ->  old files upgraded to the current schema
+                    resolve    ->  variables/themes resolved, refs expanded
 ```
 
 The plugin runs in two separate runtimes (thanks Figma):
-- **UI iframe** — has DOM access, can fetch URLs, render canvas, show the React UI
-- **Plugin sandbox** — has Figma API access, creates nodes, sets fills, manages pages
+- **UI iframe** — has DOM and network access: reads files, fetches images and icons, shows the React UI
+- **Plugin sandbox** — has Figma API access: creates nodes, sets fills, manages pages
 
-Images are fetched and base64-encoded in the UI, then sent to the sandbox where they become Figma Image fills. Fonts are scanned against Figma's available font list, with a remapping step if anything's missing.
+Both sides share `src/core`, which turns a document into a *resolved tree*: every variable replaced by its value, every `ref` expanded into the layers it stands for and tagged with the component it came from. The UI uses that tree to know which assets to fetch; the sandbox builds it into Figma one node at a time.
 
 ## Tech stack
 
@@ -57,19 +70,28 @@ Images are fetched and base64-encoded in the UI, then sent to the sandbox where 
 ## Project structure
 
 ```
-src/
-  plugin/                     # Figma sandbox code
-    main.ts                   # Entry point, orchestrates import
-    transformer.ts            # Pencil node -> Figma node conversion
-    imageHandler.ts           # Image decoding + Figma image creation
-    fontMapper.ts             # Font resolution + fallback logic
-    componentRegistry.ts      # Reusable component tracking
-    variableResolver.ts       # $variable reference resolution
-  ui/                         # React UI (iframe)
-    App.tsx                   # Main app logic + image fetching
-    screens/                  # Step-by-step UI screens
 shared/
-  types.ts                    # Shared type definitions
+  pen.ts                      # .pen format types (schema 2.26)
+  messages.ts                 # UI <-> sandbox messages
+src/
+  core/                       # Pure format logic, shared by both sides
+    normalize.ts              # Parse + upgrade files from older app versions
+    resolve.ts                # Variables, themes, refs, components, variants
+    assets.ts                 # Which images, icons and fonts a selection needs
+    svgPath.ts                # SVG path -> Figma vector path, fitted to the node
+    affine.ts, color.ts, values.ts
+  plugin/                     # Figma sandbox code
+    main.ts                   # Entry point, message handling
+    importer.ts               # Orchestrates an import
+    builder.ts                # Resolved node -> Figma node, instances, overrides
+    paints.ts                 # Fills, strokes paints and effects
+    fonts.ts, images.ts
+  ui/                         # React UI (iframe)
+    App.tsx                   # Step-by-step flow
+    lib/                      # File reading, image and icon fetching
+    screens/
+tests/                        # node --test; runs the importer against a fake Figma API
+site/                         # GitHub Pages site
 ```
 
 ## Building from source
@@ -78,13 +100,19 @@ shared/
 npm install
 npm run build        # production build -> dist/
 npm run dev          # watch mode for development
+npm test             # unit + importer tests (no Figma needed)
+npm run typecheck
 ```
 
 ## Known limitations
 
-- Rich text segments (mixed styles within a single text node) are partially supported
-- `.pen` files older than v2.9 may produce unexpected results
-- Complex SVG path data may not render perfectly as Figma vectors
+- Mesh gradients become their average colour; shader fills and effects are skipped
+- `script` and `browser` objects are imported as labelled placeholders
+- Components from other files (`imports`) are not resolved
+- Variables are resolved to plain values rather than turned into Figma variables
+- An instance whose overrides replace layers, or which sits under a different theme than its component, is imported as plain layers instead of a linked instance
+- `space_around` is approximated with Figma's space-between
+- Text with both underline and strikethrough keeps only the underline
 
 ## The vibe coding disclaimer
 

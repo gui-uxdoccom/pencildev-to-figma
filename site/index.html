@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pencil to Figma — Open Source Importer Plugin</title>
-  <meta name="description" content="Import your Pencil.dev designs into Figma with full auto-layout, component fidelity, and font preservation. Free, open source, no server required." />
+  <meta name="description" content="Import pen.dev (Pencil.dev) designs into Figma with auto layout, components, variables and fonts intact. Free, open source, no server required." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -45,9 +45,9 @@
         into Figma — instantly
       </h1>
       <p class="hero__sub">
-        Drop your <code>.pen</code> file into the plugin, pick your screens,
-        and get fully editable Figma frames with auto-layout, components,
-        and fonts intact.
+        Drop a <code>.pen</code> file from pen.dev (formerly Pencil.dev) into the
+        plugin, pick what to import, and get editable Figma layers with
+        auto layout, components and fonts intact.
       </p>
       <div class="hero__ctas">
         <a href="https://www.figma.com/community/plugin/pencil-to-figma" class="btn btn--primary btn--lg" id="install">Install on Figma</a>
@@ -71,13 +71,13 @@
               <div class="mockup-badge mockup-badge--figma">F</div>
             </div>
             <div class="mockup-title">Pencil to Figma</div>
-            <div class="mockup-sub">Import your Pencil design into Figma<br />with images and fonts intact.</div>
+            <div class="mockup-sub">Import a pen.dev design into Figma<br />as editable layers.</div>
             <div class="mockup-drop">
               <div class="mockup-drop__icon">📂</div>
-              <div class="mockup-drop__text">Drop your .pen file here</div>
+              <div class="mockup-drop__text">Drop a .pen file or its folder</div>
               <div class="mockup-drop__hint">or click to browse</div>
             </div>
-            <div class="mockup-footnote">Supports .pen format v2.9+</div>
+            <div class="mockup-footnote">Supports .pen format up to 2.26</div>
           </div>
         </div>
       </div>
@@ -101,14 +101,14 @@
           <div class="step__number">2</div>
           <div class="step__icon">📂</div>
           <h3 class="step__title">Upload your .pen file</h3>
-          <p class="step__desc">Drag and drop or browse for your Pencil.dev design file. No upload to any server — everything stays local.</p>
+          <p class="step__desc">Drag and drop your <code>.pen</code> file — or its whole folder, to include local images. Nothing is uploaded; everything stays local.</p>
         </div>
         <div class="step__connector"></div>
         <div class="step">
           <div class="step__number">3</div>
           <div class="step__icon">✓</div>
-          <h3 class="step__title">Pick screens and import</h3>
-          <p class="step__desc">Choose which screens to import. The plugin creates fully editable Figma frames on a dedicated page.</p>
+          <h3 class="step__title">Pick what to import</h3>
+          <p class="step__desc">Choose the screens you want and confirm the fonts. The plugin builds editable frames on a page named after your file.</p>
         </div>
       </div>
     </div>
@@ -118,61 +118,61 @@
   <section class="features" id="features">
     <div class="container">
       <h2 class="section-title">What gets imported</h2>
-      <p class="section-sub">Built specifically to handle the edge cases other importers miss.</p>
+      <p class="section-sub">Built against the official <a href="https://docs.pen.dev/for-developers/the-pen-format">.pen format</a>, version 2.26.</p>
       <div class="feature-grid">
 
         <div class="feature-card">
           <div class="feature-card__icon">⚡</div>
-          <h3 class="feature-card__title">Full Auto Layout</h3>
-          <p class="feature-card__desc">Pencil's flexbox layout — horizontal, vertical, wrap, gap, padding, justify, align — maps directly to Figma Auto Layout.</p>
+          <h3 class="feature-card__title">Auto Layout</h3>
+          <p class="feature-card__desc">Flex layout — direction, gap, padding, justify, align, <code>fill_container</code> and <code>fit_content</code> — maps directly to Figma Auto Layout, including absolutely positioned children.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-card__icon">🧩</div>
-          <h3 class="feature-card__title">Component Instances</h3>
-          <p class="feature-card__desc">Reusable nodes become real Figma <code>ComponentNode</code>s via a two-pass build. Instances stay linked — ahead of every other plugin in the ecosystem.</p>
+          <h3 class="feature-card__title">Components &amp; Instances</h3>
+          <p class="feature-card__desc">Reusable objects become Figma components, and every <code>ref</code> becomes a linked instance with its overrides applied — nested instances included. Variants become component sets.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🎛</div>
+          <h3 class="feature-card__title">Variables &amp; Themes</h3>
+          <p class="feature-card__desc"><code>$variable</code> references are resolved per theme, so a frame set to dark mode arrives in Figma with its dark values.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-card__icon">🔤</div>
-          <h3 class="feature-card__title">Smart Font Fallback</h3>
-          <p class="feature-card__desc">Tries every weight and style variant before falling back. Shows you exactly which fonts were substituted and what they were replaced with.</p>
+          <h3 class="feature-card__title">Font Check</h3>
+          <p class="feature-card__desc">Fonts are compared with what Figma has before anything is created. You choose replacements for missing ones, and every substitution is listed afterwards.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-card__icon">🖼</div>
-          <h3 class="feature-card__title">CORS-Safe Image Pipeline</h3>
-          <p class="feature-card__desc">Images are fetched in the UI sandbox, converted to base64, and handed to Figma. Failed fetches show a visible gray placeholder — import never crashes silently.</p>
+          <h3 class="feature-card__title">Images &amp; Icons</h3>
+          <p class="feature-card__desc">Local and remote images are loaded with crops and fit modes; SVG and WebP are converted on the fly. Lucide, Feather, Phosphor and Material Symbols icons arrive as vectors.</p>
         </div>
 
         <div class="feature-card">
-          <div class="feature-card__icon">📝</div>
-          <h3 class="feature-card__title">Rich Text Segments</h3>
-          <p class="feature-card__desc">Mixed-style text (bold spans, colored words, different sizes in one paragraph) maps to Figma's per-character range API — no flattening.</p>
+          <div class="feature-card__icon">🎨</div>
+          <h3 class="feature-card__title">Fills, Strokes &amp; Effects</h3>
+          <p class="feature-card__desc">Solid, image, linear, radial and angular fills with blend modes; per-side strokes, dashes, caps and joins; shadows and blurs.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">✏️</div>
+          <h3 class="feature-card__title">Real Vectors</h3>
+          <p class="feature-card__desc">SVG path geometry — arcs, relative and shorthand commands included — is converted to editable Figma vectors at the right size.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🗂</div>
+          <h3 class="feature-card__title">Pages &amp; Old Files</h3>
+          <p class="feature-card__desc">Multi-page documents import page by page. Files saved by older versions of the app are upgraded automatically.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-card__icon">🔒</div>
           <h3 class="feature-card__title">No Server Required</h3>
-          <p class="feature-card__desc">The plugin is pure client-side. Your designs never leave your machine. No API keys, no subscriptions, no rate limits.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card__icon">📐</div>
-          <h3 class="feature-card__title">Min/Max Constraints</h3>
-          <p class="feature-card__desc">Responsive sizing constraints (<code>minWidth</code>, <code>maxWidth</code>, <code>minHeight</code>, <code>maxHeight</code>) are preserved on auto-layout frames and children.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card__icon">⚠</div>
-          <h3 class="feature-card__title">Version Warnings</h3>
-          <p class="feature-card__desc">Files older than v2.9 format are detected and flagged before import — so you know upfront what may not transfer cleanly.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card__icon">🎨</div>
-          <h3 class="feature-card__title">All Fill Types</h3>
-          <p class="feature-card__desc">Solid colors, image fills (with scale mode), linear, radial, and angular gradients all convert to their Figma equivalents.</p>
+          <p class="feature-card__desc">Everything runs inside Figma. Your designs never leave your machine. No API keys, no subscriptions, no rate limits.</p>
         </div>
 
       </div>
@@ -187,7 +187,7 @@
           <div class="contribute__badge">Open Source</div>
           <h2 class="contribute__title">Built in the open.<br />Contributions welcome.</h2>
           <p class="contribute__desc">
-            This plugin exists because the Pencil.dev ecosystem deserves a
+            This plugin exists because pen.dev designs deserve a
             first-class Figma importer. If you've hit an edge case, want to add
             a node type, or have ideas to improve layout fidelity — open an
             issue or PR. Every contribution makes it better for everyone.
@@ -228,9 +228,10 @@
               <p>&nbsp;</p>
               <p><span class="term-comment"># Install deps &amp; build</span></p>
               <p><span class="term-cmd">npm install</span></p>
+              <p><span class="term-cmd">npm test</span> <span class="term-comment"># no Figma needed</span></p>
               <p><span class="term-cmd">npm run build</span></p>
               <p>&nbsp;</p>
-              <p><span class="term-comment"># Load dist/main.js in Figma</span></p>
+              <p><span class="term-comment"># Load manifest.json in Figma</span></p>
               <p><span class="term-comment"># Plugins → Development → Import...</span></p>
               <p>&nbsp;</p>
               <p><span class="term-prompt">$</span> <span class="term-cursor">_</span></p>

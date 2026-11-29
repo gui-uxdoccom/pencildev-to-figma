@@ -623,3 +623,33 @@ html, body {
 
 .debug-log__msg { color: var(--text-2); word-break: break-all; }
 .debug-log__entry--error .debug-log__msg { color: var(--error-col); }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Picker: page groups and component tags
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.screen-group {
+  padding: 10px 2px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.screen-item__tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(151, 71, 255, 0.18);
+  color: #c9a2ff;
+  font-size: 10px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.warning-item--note {
+  display: block;
+  color: var(--text-2);
+  white-space: normal;
+}
