@@ -14,6 +14,10 @@ All notable changes to this project are documented here. The format follows
 
 - Security policy: the supported version is now the latest release (it still said 1.x), reports go through GitHub's private reporting, and it says what reply to expect.
 
+### Security
+
+- The test workflow now runs with read-only access to the repository.
+
 ## [2.0.0] - 2026-11-29
 
 The importer now targets the current `.pen` format (schema 2.26) from pen.dev,
