@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in this plugin, please report it responsibly.
 
-**Do not open a public issue.** Instead, email the details to the maintainer or use GitHub's [private vulnerability reporting](https://github.com/gui-uxdoccom/pencildev-to-figma/security/advisories/new).
+**Do not open a public issue.** Instead, use GitHub's [private vulnerability reporting](https://github.com/gui-uxdoccom/pencildev-to-figma/security/advisories/new), which only the maintainer can see.
 
 Include:
 - Description of the vulnerability
@@ -29,6 +29,13 @@ This plugin runs entirely client-side within Figma's plugin sandbox. It:
 
 ## Supported versions
 
+Only the latest release receives fixes.
+
 | Version | Supported |
 |---------|-----------|
-| 1.x     | Yes       |
+| Latest release | Yes |
+| Anything older | No  |
+
+## What to expect
+
+This is a small project maintained by one person in their spare time, so there is no guaranteed response time. You can usually expect a reply within a couple of weeks. If the problem is confirmed, it is fixed in a new release, with credit to you in the changelog unless you prefer to stay anonymous.

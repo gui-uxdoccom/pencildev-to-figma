@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
 
+### Changed
+
+- Security policy: the supported version is now the latest release (it still said 1.x), reports go through GitHub's private reporting, and it says what reply to expect.
+
 ### Security
 
 - The test workflow now runs with read-only access to the repository.
