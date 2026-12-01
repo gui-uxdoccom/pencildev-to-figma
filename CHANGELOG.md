@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
 
+### Security
+
+- The test workflow now runs with read-only access to the repository.
+
 ## [2.0.0] - 2026-11-29
 
 The importer now targets the current `.pen` format (schema 2.26) from pen.dev,
