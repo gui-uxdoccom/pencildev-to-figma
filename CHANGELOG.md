@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
+
 ## [2.0.0] - 2026-11-29
 
 The importer now targets the current `.pen` format (schema 2.26) from pen.dev,
