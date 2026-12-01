@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
 
+### Changed
+
+- Security policy: the supported version is now the latest release (it still said 1.x), reports go through GitHub's private reporting, and it says what reply to expect.
+
 ## [2.0.0] - 2026-11-29
 
 The importer now targets the current `.pen` format (schema 2.26) from pen.dev,
