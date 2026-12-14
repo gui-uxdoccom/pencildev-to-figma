@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The format follows
 ### Security
 
 - The test workflow now runs with read-only access to the repository.
+- Updated the build tools (postcss, fast-uri, nanoid, browserslist, cross-spawn and others) to versions without known security problems. The plugin itself is unchanged.
 
 ## [2.0.0] - 2026-11-29
 
